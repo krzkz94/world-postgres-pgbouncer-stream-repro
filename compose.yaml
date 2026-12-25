@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: world
+      POSTGRES_PASSWORD: world
+    ports: ["127.0.0.1:25432:5432"]
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U world
+      interval: 1s
+      retries: 30
+  pgbouncer:
+    build: ./pgbouncer
+    depends_on:
+      postgres: { condition: service_healthy }
+    ports: ["127.0.0.1:26432:6432"]
