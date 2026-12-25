@@ -26,8 +26,11 @@ and closes the stream.
 | session | 6 | 6 | yes |
 | transaction | 6 | 1 | no, still waiting after 10 s |
 
-`docker compose logs pgbouncer` shows the notifications being discarded:
-`got packet 'A' from server when not linked`.
+`LISTEN` succeeds, but PgBouncer then returns that server connection to its
+pool. Each notification goes to whichever client is using the connection at that
+moment. If none is, PgBouncer discards it and logs
+`got packet 'A' from server when not linked`. The number logged varies per run;
+`npm run eve` logs more of them.
 
 ## `npm run eve`
 
